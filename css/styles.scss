@@ -770,7 +770,7 @@ button {
   position: fixed;
   z-index: 30;
   right: 25px;
-  bottom: 25px;
+  bottom: 75px; // sobe o botão para não sobrepor a Netlify
   width: 54px;
   height: 54px;
   border-radius: 50%;
@@ -1279,13 +1279,13 @@ button {
   }
 
   // WHATSAPP
-  .floating-whatsapp {
-    right: 13px;
-    bottom: 13px;
-    width: 45px;
-    height: 45px;
-    font-size: 21px;
-  }
+.floating-whatsapp {
+  right: 13px;
+  bottom: 65px;
+  width: 45px;
+  height: 45px;
+  font-size: 21px;
+}
 
   // LIGHTBOX
   .lightbox {
