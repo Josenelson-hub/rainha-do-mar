@@ -1,0 +1,1385 @@
+// ==========================================
+// RAINHA DO MAR - TURISMO NÁUTICO
+// ==========================================
+
+// CORES E FONTES
+
+:root {
+  --yellow: #fdf46b;
+  --red: #e92224;
+  --navy: #102b3a;
+  --ink: #152b35;
+  --cream: #fffdf2;
+  --muted: #65747a;
+}
+
+$yellow: #fdf46b;
+$red: #e92224;
+$navy: #102b3a;
+$ink: #152b35;
+$cream: #fffdf2;
+$muted: #65747a;
+
+$font: 'DM Sans', sans-serif;
+$display: 'Manrope', sans-serif;
+
+
+// ==========================================
+// CONFIGURAÇÕES GERAIS
+// ==========================================
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  font-family: $font;
+  color: $ink;
+  background: $cream;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+button {
+  font: inherit;
+}
+
+.section-pad {
+  padding: 115px 10%;
+}
+
+
+// ==========================================
+// BARRA SUPERIOR
+// ==========================================
+
+.announcement {
+  height: 34px;
+  background: $navy;
+  color: #fff;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: .12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  &-dot {
+    width: 7px;
+    height: 7px;
+    background: $red;
+    border-radius: 50%;
+    display: inline-block;
+  }
+}
+
+
+// ==========================================
+// CABEÇALHO
+// ==========================================
+
+.header {
+  height: 82px;
+  padding: 0 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $yellow;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  transition: box-shadow .3s;
+
+  &.scrolled {
+    box-shadow: 0 8px 25px #102b3a18;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &-logo {
+    width: auto;
+    height: 58px;
+    max-width: 190px;
+    object-fit: contain;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  font-size: 12px;
+  font-weight: 700;
+
+  > a:not(.nav-cta) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: $red;
+      transition: width .25s;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+  }
+
+  &-cta {
+    background: $navy;
+    color: #fff;
+    padding: 14px 19px;
+    border-radius: 2px;
+
+    span {
+      color: $yellow;
+      margin-left: 12px;
+    }
+  }
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+}
+
+
+// ==========================================
+// HERO
+// ==========================================
+
+.hero {
+  height: min(760px, calc(100vh - 116px));
+  min-height: 610px;
+  position: relative;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: $navy;
+
+  &-image,
+  &-shade {
+    position: absolute;
+    inset: 0;
+  }
+
+  &-image {
+    background-image: url('https://q-xx.bstatic.com/xdata/images/xphoto/900x600/241378389.jpg?k=c06857ea8a577093db333dbb01d98e8fd6cf6e0ec93669c6037976768cb2b748&o=');
+    background-size: cover;
+    background-position: center 48%;
+    transform: scale(1.04);
+    animation: heroZoom 12s ease-out forwards;
+  }
+
+  &-shade {
+    background:
+      linear-gradient(90deg, #071b29d9 0%, #071b2999 45%, #071b2920 100%),
+      linear-gradient(0deg, #071b2966, transparent 45%);
+  }
+
+  &-content {
+    position: relative;
+    z-index: 2;
+    margin-left: 10%;
+    max-width: 650px;
+    padding: 45px 0;
+  }
+
+  h1 {
+    font-family: $display;
+    font-size: clamp(60px, 8vw, 112px);
+    font-weight: 800;
+    letter-spacing: -.065em;
+    line-height: .98;
+    margin: 0 0 24px;
+
+    em {
+      font-style: normal;
+      color: $yellow;
+    }
+  }
+
+  &-copy {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 410px;
+    color: #ffffffd9;
+  }
+
+  &-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 35px;
+  }
+
+  &-stamp {
+    position: absolute;
+    right: 9%;
+    top: 21%;
+    width: 125px;
+    height: 125px;
+    border: 1px solid #ffffff9c;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(12deg);
+    color: $yellow;
+
+    span {
+      font-size: 8px;
+      letter-spacing: .2em;
+    }
+
+    strong {
+      text-align: center;
+      font: 800 26px/.8 $display;
+      margin: 7px;
+    }
+  }
+
+  &-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 6.5%;
+    right: 6.5%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 8px;
+    letter-spacing: .2em;
+    color: #ffffffc9;
+  }
+
+  &-line {
+    height: 1px;
+    background: #ffffff66;
+    flex: 1;
+  }
+}
+
+
+// ==========================================
+// BOTÕES E LINKS
+// ==========================================
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 27px;
+  padding: 18px 22px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  transition: transform .25s, background .25s;
+  min-height: 54px;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  &-red {
+    background: $red;
+    color: #fff;
+
+    &:hover {
+      background: #c9181b;
+    }
+  }
+
+  &-yellow {
+    background: $yellow;
+    color: $navy;
+  }
+}
+
+.text-link {
+  font-size: 11px;
+  font-weight: 700;
+  border-bottom: 1px solid #ffffff88;
+  padding-bottom: 9px;
+
+  span {
+    margin-left: 14px;
+  }
+}
+
+.under-link {
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-block;
+  margin-top: 12px;
+  border-bottom: 2px solid $red;
+  padding-bottom: 9px;
+
+  span {
+    margin-left: 18px;
+    color: $red;
+  }
+}
+
+
+// ==========================================
+// TEXTOS DE SEÇÃO
+// ==========================================
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .19em;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 25px;
+
+  span {
+    width: 7px;
+    height: 7px;
+    background: $yellow;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  &.dark span {
+    background: $red;
+  }
+}
+
+.intro,
+.section-heading,
+.about,
+.contact {
+  h2 {
+    font-family: $display;
+    font-weight: 800;
+    letter-spacing: -.065em;
+    line-height: .98;
+  }
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 60px;
+  margin-bottom: 55px;
+
+  .eyebrow {
+    margin-bottom: 22px;
+  }
+
+  h2 {
+    font-size: clamp(48px, 6vw, 76px);
+    margin: 0;
+
+    em {
+      font-style: normal;
+      color: $red;
+    }
+  }
+
+  > p {
+    max-width: 300px;
+    margin: 0 0 5px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: $muted;
+  }
+}
+
+
+// ==========================================
+// INTRODUÇÃO
+// ==========================================
+
+.intro {
+  background: $cream;
+
+  &-kicker {
+    font-size: 9px;
+    letter-spacing: .2em;
+    font-weight: 800;
+    color: $red;
+    margin-bottom: 38px;
+  }
+
+  &-main {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 8%;
+    align-items: end;
+  }
+
+  h2 {
+    font-size: clamp(48px, 6vw, 76px);
+    margin: 0;
+
+    em {
+      font-style: normal;
+      color: $red;
+    }
+  }
+
+  &-text {
+    max-width: 350px;
+    padding-bottom: 6px;
+
+    p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: $muted;
+    }
+  }
+}
+
+
+// ==========================================
+// NOVA SEÇÃO - PASSEIOS
+// ==========================================
+
+.tours {
+  background: #f2f0e6;
+}
+
+.tour-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-template-rows: 280px 280px;
+  gap: 16px;
+}
+
+.tour-card {
+  position: relative;
+  overflow: hidden;
+  background: $navy;
+  color: #fff;
+  min-height: 250px;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s;
+  }
+
+  &:hover img {
+    transform: scale(1.07);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      #061b28e8 0%,
+      #061b2860 45%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+}
+
+.tour-large {
+  grid-row: span 2;
+}
+
+.tour-yellow {
+  background: $yellow;
+}
+
+.tour-overlay {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 27px;
+
+  span {
+    color: $yellow;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .18em;
+  }
+
+  h3 {
+    font: 800 27px/.98 $display;
+    letter-spacing: -.04em;
+    margin: 12px 0 8px;
+  }
+
+  p {
+    font-size: 11px;
+    color: #ffffffd4;
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+.tour-yellow {
+  .tour-overlay {
+    span {
+      color: $yellow;
+    }
+  }
+
+  &::after {
+    background: linear-gradient(
+      0deg,
+      #061b28e8 0%,
+      #061b2860 45%,
+      transparent 100%
+    );
+  }
+}
+
+.tour-cta {
+  margin-top: 55px;
+  padding: 55px 25px;
+  background: $yellow;
+  text-align: center;
+  color: $navy;
+
+  > p {
+    font-size: 9px;
+    letter-spacing: .2em;
+    font-weight: 800;
+    color: $red;
+    margin: 0 0 15px;
+  }
+
+  h3 {
+    font: 800 clamp(38px, 5vw, 58px)/1 $display;
+    letter-spacing: -.06em;
+    margin: 0 0 12px;
+  }
+
+  > span {
+    display: block;
+    color: #536168;
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+
+  .button {
+    margin-top: 3px;
+  }
+}
+
+
+// ==========================================
+// DESTINOS
+// ==========================================
+
+.destinations {
+  background: #f2f0e6;
+}
+
+.destination-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.destination-card {
+  height: 430px;
+  position: relative;
+  overflow: hidden;
+  background: $navy;
+  color: #fff;
+
+  img {
+    position: absolute;
+    inset: 0;
+    transition: transform .7s;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #061b28d9, transparent 75%);
+  }
+
+  &:hover img {
+    transform: scale(1.06);
+  }
+}
+
+.destination-number {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  left: 22px;
+  font: 700 12px $display;
+  color: $yellow;
+}
+
+.destination-info {
+  position: absolute;
+  z-index: 2;
+  left: 25px;
+  right: 25px;
+  bottom: 30px;
+
+  span {
+    font-size: 8px;
+    letter-spacing: .18em;
+    color: $yellow;
+    font-weight: 800;
+  }
+
+  h3 {
+    font: 800 27px $display;
+    margin: 12px 0 7px;
+  }
+
+  p {
+    font-size: 11px;
+    color: #ffffffc9;
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+.round-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  top: 18px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff99;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.destination-note {
+  font-size: 9px;
+  color: #7b8585;
+  margin: 18px 0 0;
+}
+
+
+// ==========================================
+// FAIXA ANIMADA
+// ==========================================
+
+.marquee {
+  background: $yellow;
+  overflow: hidden;
+  padding: 21px 0;
+  white-space: nowrap;
+
+  &-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 35px;
+    min-width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+
+  span {
+    font: 800 18px $display;
+    letter-spacing: .04em;
+  }
+
+  b {
+    color: $red;
+    font-size: 20px;
+  }
+}
+
+
+// ==========================================
+// GALERIA
+// ==========================================
+
+.gallery {
+  background: $cream;
+
+  &-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-rows: 220px 220px;
+    gap: 14px;
+  }
+
+  &-item {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+    background: #d9e4e3;
+    cursor: zoom-in;
+
+    img {
+      transition: transform .65s;
+    }
+
+    &:hover img {
+      transform: scale(1.06);
+    }
+
+    span {
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-shadow: 0 1px 8px #000;
+    }
+
+    b {
+      font-weight: 700;
+    }
+  }
+
+  &-tall {
+    grid-row: span 2;
+  }
+}
+
+
+// ==========================================
+// SOBRE
+// ==========================================
+
+.about {
+  background: $navy;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  gap: 10%;
+  align-items: center;
+
+  &-photo {
+    height: 570px;
+    position: relative;
+
+    img {
+      object-position: center;
+    }
+  }
+
+  &-copy {
+    max-width: 440px;
+
+    > p:not(.eyebrow) {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #ffffffb8;
+      margin-bottom: 30px;
+    }
+  }
+
+  h2 {
+    font-size: clamp(52px, 6vw, 78px);
+    margin: 0 0 28px;
+
+    em {
+      font-style: normal;
+      color: $yellow;
+    }
+  }
+}
+
+.photo-label {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  background: $yellow;
+  color: $navy;
+  padding: 12px 16px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+
+// ==========================================
+// CONTATO
+// ==========================================
+
+.contact {
+  background: $yellow;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 10%;
+  align-items: center;
+
+  h2 {
+    font-size: clamp(65px, 8vw, 105px);
+    margin: 0 0 22px;
+
+    span {
+      color: $red;
+    }
+  }
+
+  &-top {
+    > p:not(.eyebrow) {
+      max-width: 420px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #536168;
+    }
+  }
+
+  &-button {
+    margin-top: 18px;
+  }
+}
+
+.social-panel {
+  border-top: 1px solid #102b3a55;
+
+  .social-title {
+    display: block;
+    font-size: 9px;
+    letter-spacing: .18em;
+    font-weight: 800;
+    padding: 20px 0;
+  }
+
+  > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #102b3a55;
+    font: 700 21px $display;
+    transition: padding .2s;
+
+    &:hover {
+      padding-left: 12px;
+      color: $red;
+    }
+
+    b {
+      font-size: 15px;
+    }
+  }
+}
+
+.social-foot {
+  font-size: 8px;
+  letter-spacing: .16em;
+  margin-top: 35px;
+  color: #59666a;
+}
+
+
+// ==========================================
+// RODAPÉ
+// ==========================================
+
+.footer {
+  background: #0b202c;
+  color: #ffffff9c;
+  padding: 28px 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+
+  .brand-logo {
+    height: 48px;
+    max-width: 160px;
+  }
+
+  > a:last-child {
+    color: $yellow;
+    font-weight: 700;
+  }
+}
+
+.footer-brand {
+  color: #fff;
+}
+
+
+// ==========================================
+// WHATSAPP FLUTUANTE
+// ==========================================
+
+.floating-whatsapp {
+  position: fixed;
+  z-index: 30;
+  right: 25px;
+  bottom: 25px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: $red;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  box-shadow: 0 8px 25px #0003;
+  transition: transform .2s;
+
+  &:hover {
+    transform: translateY(-5px) scale(1.05);
+  }
+}
+
+
+// ==========================================
+// LIGHTBOX
+// ==========================================
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: #06131aeb;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5%;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+
+  &.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  img {
+    max-width: 1000px;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 20px 80px #0008;
+  }
+
+  &-close {
+    position: absolute;
+    right: 35px;
+    top: 25px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 42px;
+    cursor: pointer;
+  }
+}
+
+
+// ==========================================
+// ANIMAÇÕES DE ENTRADA
+// ==========================================
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s ease, transform .7s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+
+// ==========================================
+// TABLET
+// ==========================================
+
+@media (max-width: 900px) {
+  .section-pad {
+    padding: 85px 7%;
+  }
+
+  .nav {
+    gap: 18px;
+  }
+
+  .hero-content {
+    margin-left: 7%;
+  }
+
+  .hero-stamp {
+    right: 7%;
+  }
+
+  .about {
+    gap: 6%;
+  }
+
+  .about-photo {
+    height: 480px;
+  }
+
+  .destination-card {
+    height: 360px;
+  }
+
+  .tour-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 230px 230px;
+  }
+
+  .tour-large {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+}
+
+
+// ==========================================
+// CELULAR
+// ==========================================
+
+@media (max-width: 700px) {
+
+  .announcement {
+    font-size: 8px;
+    letter-spacing: .07em;
+  }
+
+  .header {
+    height: 72px;
+    padding: 0 6%;
+  }
+
+  .brand-logo {
+    height: 49px;
+    max-width: 155px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 22;
+    padding: 10px;
+
+    span {
+      width: 25px;
+      height: 2px;
+      background: $navy;
+      transition: .2s;
+    }
+
+    &.active {
+      span:first-child {
+        transform: translateY(4px) rotate(45deg);
+      }
+
+      span:last-child {
+        transform: translateY(-4px) rotate(-45deg);
+      }
+    }
+  }
+
+  .nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: $yellow;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 7%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s, padding .35s;
+
+    &.open {
+      max-height: 380px;
+      padding: 10px 7% 25px;
+    }
+
+    > a:not(.nav-cta) {
+      padding: 15px 0;
+      border-bottom: 1px solid #102b3a22;
+    }
+
+    .nav-cta {
+      margin-top: 17px;
+      text-align: center;
+    }
+  }
+
+  .hero {
+    min-height: 660px;
+    height: calc(100svh - 106px);
+
+    &-image {
+      background-position: 58% center;
+    }
+
+    &-shade {
+      background:
+        linear-gradient(90deg, #071b29c9, #071b2950),
+        linear-gradient(0deg, #071b2977, transparent);
+    }
+
+    &-content {
+      margin: 0 7%;
+      padding-top: 70px;
+    }
+
+    h1 {
+      font-size: clamp(58px, 15vw, 86px);
+    }
+
+    &-copy {
+      font-size: 13px;
+      max-width: 330px;
+    }
+
+    &-actions {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &-stamp {
+      width: 90px;
+      height: 90px;
+      right: 7%;
+      top: 8%;
+
+      strong {
+        font-size: 19px;
+      }
+
+      span {
+        font-size: 6px;
+      }
+    }
+
+    &-bottom {
+      font-size: 7px;
+      gap: 10px;
+    }
+  }
+
+  .section-pad {
+    padding: 72px 7%;
+  }
+
+  .intro-main,
+  .section-heading,
+  .about,
+  .contact {
+    grid-template-columns: 1fr;
+    display: grid;
+    gap: 25px;
+  }
+
+  .intro {
+    &-main {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 54px;
+    }
+  }
+
+  .section-heading {
+    gap: 18px;
+    margin-bottom: 32px;
+
+    h2 {
+      font-size: 54px;
+    }
+
+    > p {
+      max-width: 370px;
+    }
+  }
+
+  // PASSEIOS NO CELULAR
+
+  .tour-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 250px 190px 190px;
+    gap: 10px;
+  }
+
+  .tour-large {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .tour-card {
+    min-height: 180px;
+  }
+
+  .tour-overlay {
+    padding: 15px;
+
+    span {
+      font-size: 7px;
+      letter-spacing: .1em;
+    }
+
+    h3 {
+      font-size: 19px;
+      margin: 9px 0 6px;
+    }
+
+    p {
+      font-size: 9px;
+    }
+  }
+
+  .tour-cta {
+    margin-top: 30px;
+    padding: 38px 18px;
+
+    h3 {
+      font-size: 39px;
+    }
+
+    > span {
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .button {
+      width: 100%;
+      gap: 10px;
+      padding: 16px 12px;
+      font-size: 9px;
+    }
+  }
+
+  .destination-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .destination-card {
+    height: 390px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 170px 170px;
+    gap: 9px;
+  }
+
+  .gallery-tall {
+    grid-row: span 2;
+  }
+
+  .gallery-item:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .about {
+    gap: 40px;
+
+    &-photo {
+      height: 390px;
+    }
+
+    h2 {
+      font-size: 58px;
+    }
+  }
+
+  .contact {
+    gap: 45px;
+
+    h2 {
+      font-size: 70px;
+    }
+  }
+
+  .footer {
+    padding: 25px 7%;
+    gap: 18px;
+    flex-wrap: wrap;
+
+    > span {
+      order: 3;
+      width: 100%;
+    }
+  }
+
+  .floating-whatsapp {
+    right: 16px;
+    bottom: 16px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+
+// ==========================================
+// ACESSIBILIDADE - REDUZIR MOVIMENTO
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
