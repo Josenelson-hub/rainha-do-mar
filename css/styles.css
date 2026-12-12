@@ -863,41 +863,43 @@ button {
     grid-row: auto;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 700px) and (max-width: 700px) {
   .announcement {
-    font-size: 8px;
-    letter-spacing: 0.07em;
+    height: 28px;
+    font-size: 7px;
+    letter-spacing: 0.04em;
+    gap: 6px;
   }
   .header {
-    height: 72px;
-    padding: 0 6%;
+    height: 62px;
+    padding: 0 5%;
   }
   .brand-logo {
-    height: 49px;
-    max-width: 155px;
+    height: 43px;
+    max-width: 140px;
   }
   .menu-toggle {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     z-index: 22;
     padding: 10px;
   }
   .menu-toggle span {
-    width: 25px;
+    width: 23px;
     height: 2px;
     background: #102b3a;
     transition: 0.2s;
   }
   .menu-toggle.active span:first-child {
-    transform: translateY(4px) rotate(45deg);
+    transform: translateY(3.5px) rotate(45deg);
   }
   .menu-toggle.active span:last-child {
-    transform: translateY(-4px) rotate(-45deg);
+    transform: translateY(-3.5px) rotate(-45deg);
   }
   .nav {
     position: absolute;
-    top: 72px;
+    top: 62px;
     left: 0;
     right: 0;
     background: #fdf46b;
@@ -911,140 +913,242 @@ button {
     transition: max-height 0.35s, padding 0.35s;
   }
   .nav.open {
-    max-height: 380px;
-    padding: 10px 7% 25px;
+    max-height: 360px;
+    padding: 8px 7% 20px;
   }
   .nav > a:not(.nav-cta) {
-    padding: 15px 0;
+    padding: 12px 0;
     border-bottom: 1px solid rgba(16, 43, 58, 0.1333333333);
   }
   .nav .nav-cta {
-    margin-top: 17px;
+    margin-top: 12px;
     text-align: center;
+    padding: 12px;
   }
   .hero {
-    min-height: 660px;
-    height: calc(100svh - 106px);
+    height: 490px;
+    min-height: 490px;
   }
   .hero-image {
     background-position: 58% center;
   }
   .hero-shade {
-    background: linear-gradient(90deg, rgba(7, 27, 41, 0.7882352941), rgba(7, 27, 41, 0.3137254902)), linear-gradient(0deg, rgba(7, 27, 41, 0.4666666667), transparent);
+    background: linear-gradient(90deg, rgba(7, 27, 41, 0.8509803922), rgba(7, 27, 41, 0.3137254902)), linear-gradient(0deg, rgba(7, 27, 41, 0.4666666667), transparent);
   }
   .hero-content {
     margin: 0 7%;
-    padding-top: 70px;
+    padding: 30px 0 45px;
   }
   .hero h1 {
-    font-size: clamp(58px, 15vw, 86px);
+    font-size: clamp(48px, 13vw, 68px);
+    line-height: 0.98;
+    margin-bottom: 15px;
   }
   .hero-copy {
-    font-size: 13px;
-    max-width: 330px;
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 290px;
   }
   .hero-actions {
     align-items: flex-start;
     flex-direction: column;
-    gap: 20px;
+    gap: 13px;
+    margin-top: 22px;
   }
   .hero-stamp {
-    width: 90px;
-    height: 90px;
-    right: 7%;
-    top: 8%;
+    width: 70px;
+    height: 70px;
+    right: 6%;
+    top: 6%;
   }
   .hero-stamp strong {
-    font-size: 19px;
+    font-size: 15px;
+    margin: 4px;
   }
   .hero-stamp span {
-    font-size: 6px;
+    font-size: 5px;
   }
   .hero-bottom {
-    font-size: 7px;
-    gap: 10px;
+    bottom: 17px;
+    font-size: 6px;
+    gap: 8px;
+  }
+  .button {
+    min-height: 44px;
+    padding: 13px 16px;
+    font-size: 10px;
+    gap: 14px;
+  }
+  .text-link {
+    font-size: 10px;
+    padding-bottom: 6px;
+  }
+  .under-link {
+    font-size: 10px;
+    margin-top: 5px;
+    padding-bottom: 6px;
   }
   .section-pad {
-    padding: 72px 7%;
+    padding: 48px 7%;
   }
-  .intro-main,
-  .section-heading,
-  .about,
-  .contact {
-    grid-template-columns: 1fr;
-    display: grid;
-    gap: 25px;
+  .eyebrow {
+    font-size: 8px;
+    margin-bottom: 15px;
+    gap: 7px;
+  }
+  .eyebrow span {
+    width: 6px;
+    height: 6px;
+  }
+  .intro-kicker {
+    font-size: 8px;
+    margin-bottom: 18px;
   }
   .intro-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 13px;
     margin-bottom: 0;
   }
   .intro h2 {
-    font-size: 54px;
+    font-size: clamp(39px, 11vw, 49px);
+    line-height: 1;
+  }
+  .intro-text {
+    max-width: 100%;
+    padding: 0;
+  }
+  .intro-text p {
+    font-size: 12px;
+    line-height: 1.65;
+    margin: 0 0 10px;
   }
   .section-heading {
-    gap: 18px;
-    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 23px;
+  }
+  .section-heading .eyebrow {
+    margin-bottom: 13px;
   }
   .section-heading h2 {
-    font-size: 54px;
+    font-size: clamp(39px, 11vw, 50px);
+    line-height: 1;
   }
   .section-heading > p {
-    max-width: 370px;
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 100%;
+    margin: 0;
   }
   .tour-grid {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 250px 190px 190px;
-    gap: 10px;
+    grid-template-rows: 175px 145px 145px;
+    gap: 8px;
   }
   .tour-large {
     grid-column: span 2;
     grid-row: auto;
   }
   .tour-card {
-    min-height: 180px;
+    min-height: 135px;
   }
   .tour-overlay {
-    padding: 15px;
+    padding: 11px;
   }
   .tour-overlay span {
-    font-size: 7px;
-    letter-spacing: 0.1em;
+    font-size: 6px;
+    letter-spacing: 0.06em;
   }
   .tour-overlay h3 {
-    font-size: 19px;
-    margin: 9px 0 6px;
+    font-size: clamp(15px, 4.5vw, 19px);
+    line-height: 1;
+    margin: 6px 0 4px;
   }
   .tour-overlay p {
-    font-size: 9px;
+    font-size: 8px;
+    line-height: 1.4;
   }
   .tour-cta {
-    margin-top: 30px;
-    padding: 38px 18px;
+    margin-top: 18px;
+    padding: 27px 15px;
+  }
+  .tour-cta > p {
+    font-size: 7px;
+    margin-bottom: 10px;
   }
   .tour-cta h3 {
-    font-size: 39px;
+    font-size: 34px;
+    margin-bottom: 9px;
   }
   .tour-cta > span {
-    font-size: 11px;
-    line-height: 1.6;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-bottom: 17px;
   }
   .tour-cta .button {
     width: 100%;
-    gap: 10px;
-    padding: 16px 12px;
+    gap: 8px;
+    padding: 13px 10px;
     font-size: 9px;
+  }
+  .marquee {
+    padding: 13px 0;
+  }
+  .marquee-track {
+    gap: 20px;
+  }
+  .marquee span {
+    font-size: 13px;
+  }
+  .marquee b {
+    font-size: 15px;
   }
   .destination-row {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
   .destination-card {
-    height: 390px;
+    height: 210px;
+  }
+  .destination-number {
+    top: 13px;
+    left: 14px;
+    font-size: 10px;
+  }
+  .destination-info {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+  }
+  .destination-info span {
+    font-size: 7px;
+  }
+  .destination-info h3 {
+    font-size: 21px;
+    margin: 7px 0 4px;
+  }
+  .destination-info p {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+  .round-arrow {
+    right: 13px;
+    top: 11px;
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+  .destination-note {
+    font-size: 8px;
+    line-height: 1.5;
+    margin-top: 12px;
   }
   .gallery-grid {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 220px 170px 170px;
-    gap: 9px;
+    grid-template-rows: 145px 115px 115px;
+    gap: 7px;
   }
   .gallery-tall {
     grid-row: span 2;
@@ -1052,35 +1156,98 @@ button {
   .gallery-item:nth-child(5) {
     grid-column: span 2;
   }
+  .gallery-item span {
+    left: 9px;
+    right: 9px;
+    bottom: 9px;
+    font-size: 7px;
+  }
   .about {
-    gap: 40px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
   .about-photo {
-    height: 390px;
+    height: 230px;
+  }
+  .about-copy {
+    max-width: 100%;
+  }
+  .about-copy > p:not(.eyebrow) {
+    font-size: 12px;
+    line-height: 1.65;
+    margin-bottom: 18px;
   }
   .about h2 {
-    font-size: 58px;
+    font-size: clamp(42px, 12vw, 54px);
+    line-height: 1;
+    margin-bottom: 15px;
+  }
+  .photo-label {
+    bottom: 12px;
+    left: 12px;
+    padding: 9px 11px;
+    font-size: 7px;
   }
   .contact {
-    gap: 45px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
   }
   .contact h2 {
-    font-size: 70px;
+    font-size: clamp(49px, 14vw, 65px);
+    line-height: 1;
+    margin-bottom: 13px;
+  }
+  .contact-top > p:not(.eyebrow) {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .contact-button {
+    margin-top: 10px;
+  }
+  .social-panel .social-title {
+    font-size: 8px;
+    padding: 13px 0;
+  }
+  .social-panel > a {
+    padding: 13px 0;
+    font-size: 17px;
+  }
+  .social-foot {
+    font-size: 7px;
+    margin-top: 20px;
   }
   .footer {
-    padding: 25px 7%;
-    gap: 18px;
+    padding: 20px 7%;
+    gap: 12px;
     flex-wrap: wrap;
+    font-size: 8px;
+  }
+  .footer .brand-logo {
+    height: 39px;
   }
   .footer > span {
     order: 3;
     width: 100%;
   }
   .floating-whatsapp {
-    right: 16px;
-    bottom: 16px;
-    width: 50px;
-    height: 50px;
+    right: 13px;
+    bottom: 13px;
+    width: 45px;
+    height: 45px;
+    font-size: 21px;
+  }
+  .lightbox {
+    padding: 4%;
+  }
+  .lightbox img {
+    max-height: 80vh;
+  }
+  .lightbox-close {
+    right: 15px;
+    top: 12px;
+    font-size: 35px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
